@@ -34,9 +34,6 @@ export function initDialogs(root = document) {
         }
 
         dialog.addEventListener('close', () => {
-            queueMicrotask(() => {
-                dialog.returnValue = '';
-            });
             if (dialog.dataset.resetOnClose === 'true') {
                 dialog.querySelectorAll('form').forEach((form) => {
                     if (form.method !== 'dialog') form.reset();
